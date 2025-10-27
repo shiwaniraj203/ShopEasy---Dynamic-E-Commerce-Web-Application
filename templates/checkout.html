@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopEasy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .total-box {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .payment-section {
+            margin: 20px 0;
+        }
+        .payment-option {
+            margin: 15px 0;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .payment-option:hover {
+            border-color: #28a745;
+        }
+        .payment-option.selected {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+        }
+        .card-details {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .card-details.show {
+            display: block;
+        }
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .card-row {
+            display: flex;
+            gap: 15px;
+        }
+        .card-row input {
+            flex: 1;
+        }
+        .button {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .button:hover {
+            transform: translateY(-1px);
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>💳 Checkout</h2>
+        
+        <div class="total-box">
+            💰 Total Amount: ₹{{ total }}
+        </div>
+        
+        <form method="POST" id="checkoutForm">
+            <div class="payment-section">
+                <h3>Select Payment Method:</h3>
+                
+                <div class="payment-option" onclick="selectPayment('card')">
+                    <input type="radio" name="payment_method" value="card" id="card">
+                    <label for="card">💳 Credit/Debit Card</label>
+                </div>
+                
+                <div class="card-details" id="cardDetails">
+                    <input type="text" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumber">
+                    <div class="card-row">
+                        <input type="text" name="expiry" placeholder="MM/YY" maxlength="5">
+                        <input type="text" name="cvv" placeholder="CVV" maxlength="3">
+                    </div>
+                    <input type="text" name="card_name" placeholder="Name on Card">
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('upi')">
+                    <input type="radio" name="payment_method" value="upi" id="upi">
+                    <label for="upi">📱 UPI Payment</label>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('cod')">
+                    <input type="radio" name="payment_method" value="cod" id="cod">
+                    <label for="cod">🚚 Cash on Delivery</label>
+                </div>
+            </div>
+            
+            <input type="submit" value="🎉 Complete Purchase" class="button">
+        </form>
+        
+        <div class="back-link">
+            <a href="/cart">← Back to Cart</a>
+        </div>
+    </div>
+
+    <script>
+        function selectPayment(method) {
+            // Remove all selected classes
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+            
+            // Check the radio button
+            document.getElementById(method).checked = true;
+            
+            // Show/hide card details
+            const cardDetails = document.getElementById('cardDetails');
+            if (method === 'card') {
+                cardDetails.classList.add('show');
+            } else {
+                cardDetails.classList.remove('show');
+            }
+        }
+
+        // Format card number input
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Form validation
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            const selectedPayment = document.querySelector('input[name="payment_method"]:checked');
+            if (!selectedPayment) {
+                e.preventDefault();
+                alert('Please select a payment method');
+                return;
+            }
+            
+            if (selectedPayment.value === 'card') {
+                const cardNumber = document.querySelector('input[name="card_number"]').value;
+                if (cardNumber.replace(/\s/g, '').length < 16) {
+                    e.preventDefault();
+                    alert('Please enter a valid card number');
+                    return;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

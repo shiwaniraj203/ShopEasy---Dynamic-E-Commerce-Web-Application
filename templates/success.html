@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - ShopEasy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+        }
+        .success-message {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .payment-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .button {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 20px;
+            margin: 10px;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .logout-btn {
+            background: linear-gradient(45deg, #dc3545, #fd7e14) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-message">
+            <h2>🎉 Order Successful!</h2>
+            <p>Thank you for your purchase!</p>
+        </div>
+        
+        <div class="payment-info">
+            <p><strong>Amount Paid:</strong> ₹{{ total }}</p>
+            <p><strong>Payment Method:</strong> 
+                {% if payment_method == 'card' %}💳 Card Payment
+                {% elif payment_method == 'upi' %}📱 UPI Payment
+                {% elif payment_method == 'cod' %}🚚 Cash on Delivery
+                {% endif %}
+            </p>
+            <p>Your order has been placed successfully!</p>
+        </div>
+        
+        <a href="/products" class="button">🛍️ Continue Shopping</a>
+        <a href="/logout" class="button logout-btn">🚪 Logout</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ShopEasy</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .button {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .button:hover {
+            transform: translateY(-1px);
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -8px;
+            margin-bottom: 10px;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let name = document.forms["registerForm"]["name"].value.trim();
+            let phone = document.forms["registerForm"]["phone"].value.trim();
+            let nameError = document.getElementById("nameError");
+            let phoneError = document.getElementById("phoneError");
+            let valid = true;
+
+            // Reset errors
+            nameError.textContent = "";
+            phoneError.textContent = "";
+
+            // Validate name
+            if (!/^[A-Za-z ]+$/.test(name)) {
+                nameError.textContent = "❌ Name must contain only letters.";
+                valid = false;
+            }
+
+            // Validate phone
+            if (!/^[0-9]{10}$/.test(phone)) {
+                phoneError.textContent = "❌ Phone must be exactly 10 digits.";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>📝 New User Registration</h2>
+        <form name="registerForm" method="POST" onsubmit="return validateForm()">
+            <input type="text" name="name" placeholder="📝 Your Full Name" required>
+            <div id="nameError" class="error"></div>
+            
+            <input type="tel" name="phone" placeholder="📱 Phone Number" required>
+            <div id="phoneError" class="error"></div>
+            
+            <input type="text" name="address" placeholder="🏠 Your Address" required>
+            <input type="submit" value="Register & Start Shopping" class="button">
+        </form>
+        <div class="back-link">
+            <a href="/">← Back to Home</a> | 
+            <a href="/login">Already have account? Login</a>
+        </div>
+    </div>
+</body>
+</html>
